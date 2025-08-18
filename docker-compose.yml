@@ -1,0 +1,16 @@
+services:
+  doccano:
+    image: doccano/doccano:latest
+    environment:
+      - ADMIN_USERNAME=admin
+      - ADMIN_EMAIL=myo.thiha@telecom-sudparis.eu
+      - ADMIN_PASSWORD=admin123
+    container_name: doccano
+    ports:
+      - "8000:8000"
+    volumes:
+      - doccano-data:/data
+    restart: unless-stopped
+    
+volumes:
+  doccano-data:
